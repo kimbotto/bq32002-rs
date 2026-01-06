@@ -1,11 +1,11 @@
 [package]
 name = "bq32002"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 authors = ["kimbotto"]
 description = "A no_std driver for the BQ32002 Real-Time Clock (RTC)"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/kimbotto/np-evb-rust"
+repository = "https://github.com/kimbotto/bq32002-rs"
 readme = "README.md"
 keywords = ["rtc", "bq32002", "embedded-hal", "driver"]
 categories = ["embedded", "hardware-support"]
