@@ -6,7 +6,6 @@
 //! - Time and calendar (seconds, minutes, hours, day, date, month, year, century)
 //! - Automatic leap year compensation
 //! - Century flag
-//! - 56 bytes of general-purpose SRAM
 //! - Trickle charge circuit for backup battery/capacitor
 //! - I2C address: 0x68
 
@@ -179,12 +178,6 @@ const REG_SFKEY2: u8 = 0x21;
 #[allow(dead_code)]
 const REG_SFR: u8 = 0x22;
 
-// SRAM addresses (0x0A to 0x3F = 54 bytes)
-#[allow(dead_code)]
-const SRAM_START: u8 = 0x0A;
-#[allow(dead_code)]
-const SRAM_SIZE: usize = 54;
-
 impl<I2C, E> BQ32002<I2C>
 where
     I2C: I2c<Error = E>,
@@ -284,32 +277,6 @@ where
     pub async fn set_trickle_charge(&mut self, config: TrickleCharge) -> Result<(), Bq32002Error<E>> {
         self.write_register(REG_TCH2, config.to_register_value())
             .await
-    }
-
-    /// Write data to SRAM
-    ///
-    /// # Parameters
-    /// - `offset`: Offset in SRAM (0-53)
-    /// - `data`: Data to write
-    pub async fn write_sram(&mut self, offset: u8, data: &[u8]) -> Result<(), Bq32002Error<E>> {
-        if offset as usize + data.len() > SRAM_SIZE {
-            return Err(Bq32002Error::InvalidRegister);
-        }
-
-        self.write_registers(SRAM_START + offset, data).await
-    }
-
-    /// Read data from SRAM
-    ///
-    /// # Parameters
-    /// - `offset`: Offset in SRAM (0-53)
-    /// - `buffer`: Buffer to store read data
-    pub async fn read_sram(&mut self, offset: u8, buffer: &mut [u8]) -> Result<(), Bq32002Error<E>> {
-        if offset as usize + buffer.len() > SRAM_SIZE {
-            return Err(Bq32002Error::InvalidRegister);
-        }
-
-        self.read_registers(SRAM_START + offset, buffer).await
     }
 
     /// Enable calibration mode

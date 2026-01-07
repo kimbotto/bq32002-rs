@@ -6,7 +6,6 @@ The BQ32002 is an I2C real-time clock with:
 - Time and calendar (seconds, minutes, hours, day, date, month, year, century)
 - Automatic leap year compensation
 - Century flag
-- 56 bytes of general-purpose SRAM
 - Trickle charge circuit for backup battery/capacitor
 - I2C address: 0x68
 
